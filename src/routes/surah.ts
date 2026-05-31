@@ -21,4 +21,22 @@ surah.get(
   })
 )
 
+// for single surah with ayahs
+surah.get('/:id', asyncHandler((c) => {
+  const id = Number(c.req.param('id'))
+
+  const data = quran.find((s: any) => s.surah === id)
+
+  if (!data) {
+    return c.json(
+      response.error('Surah not found'),
+      404
+    )
+  }
+
+  return c.json(
+    response.success('Surah fetched successfully', data)
+  )
+}))
+
 export default surah
