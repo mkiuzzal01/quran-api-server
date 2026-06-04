@@ -23,7 +23,25 @@ search.get(
         const textEn = textNormalize(ayah.text_en)
         const textAr = textNormalize(ayah.text_ar)
 
+        if (textEn.includes(query) || textAr.includes(query)) {
+          results.push({
+            surah: surah.surah,
+            surah_name_en: surah.name_en,
+            surah_name_ar: surah.name_ar,
+            ayah_number: ayah.number, 
+            text_en: ayah.text_en,
+            text_ar: ayah.text_ar
+          })
+        }
+      })
+    })
 
+    return c.json(
+      response.success(
+        `Found ${results.length} results`,
+        results.slice(0, 50)
+      )
+    )
   })
 )
 
