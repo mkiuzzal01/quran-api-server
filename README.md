@@ -16,3 +16,24 @@ This API provides Quran data and search functionality for a frontend application
 
 ---
 
+## 🧱 Tech Stack
+
+- Node.js
+- TypeScript
+- Hono
+- Vercel Serverless Functions
+- JSON Dataset
+
+---
+
+## Getting Started
+
+### 1. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+
