@@ -1,42 +1,43 @@
-import { Hono } from 'hono'
-import quran from '../data/quran.json'
-import { response } from '../utils/response'
-import { asyncHandler } from '../utils/handler'
+import { Hono } from 'hono';
+import quranData from '../data/quran.json';
+import { TQuran } from '../types/TQuran';
+import { response } from '../utils/response';
+import { asyncHandler } from '../utils/handler';
 
-const surah = new Hono()
+const quranList = quranData as TQuran[];
+const surah = new Hono();
 
-// for all surah list
+function parsePositiveInt(raw: string): number | null {
+  const num = Number(raw);
+  return Number.isInteger(num) && num > 0 ? num : null;
+}
+
 surah.get(
   '/',
   asyncHandler((c) => {
-    const result = quran.map((s: any) => ({
+    const result = quranList.map((s) => ({
       id: s.surah,
       name_ar: s.name_ar,
-      name_en: s.name_en
-    }))
+      name_en: s.name_en,
+    }));
 
-    return c.json(
-      response.success('Surah list fetched successfully', result)
-    )
+    return c.json(response.success('Surah list fetched successfully', result));
   })
-)
+);
 
-// for single surah with ayahs
-surah.get('/:id', asyncHandler((c) => {
-  const id = Number(c.req.param('id'))
+surah.get(
+  '/:id',
+  asyncHandler((c) => {
+    const id = parsePositiveInt(c.req.param('id'));
+    if (id === null) {
+      return c.json(response.error('Surah ID must be a positive integer'), 400);
+    }
+    const data = quranList.find((s) => s.surah === id);
+    if (!data) {
+      return c.json(response.error('Surah not found'), 404);
+    }
+    return c.json(response.success('Surah fetched successfully', data));
+  })
+);
 
-  const data = quran.find((s: any) => s.surah === id)
-
-  if (!data) {
-    return c.json(
-      response.error('Surah not found'),
-      404
-    )
-  }
-
-  return c.json(
-    response.success('Surah fetched successfully', data)
-  )
-}))
-
-export default surah
+export default surah;
