@@ -19,6 +19,7 @@ surah.get(
       id: s.surah,
       name_ar: s.name_ar,
       name_en: s.name_en,
+      ayah_count: s.ayahs.length,
     }));
 
     return c.json(response.success('Surah list fetched successfully', result));
