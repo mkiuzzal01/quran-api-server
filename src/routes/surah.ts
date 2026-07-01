@@ -15,7 +15,16 @@ function parsePositiveInt(raw: string): number | null {
 surah.get(
   '/',
   asyncHandler((c) => {
-    const result = quranList.map((s) => ({
+    const q = c.req.query('q')?.trim().toLowerCase();
+    const filtered = q
+      ? quranList.filter(
+          (s) =>
+            s.name_en.toLowerCase().includes(q) ||
+            s.name_ar.includes(q) ||
+            String(s.surah) === q
+        )
+      : quranList;
+    const result = filtered.map((s) => ({
       id: s.surah,
       name_ar: s.name_ar,
       name_en: s.name_en,
