@@ -50,4 +50,31 @@ surah.get(
   })
 );
 
+surah.get(
+  '/:id/:ayah',
+  asyncHandler((c) => {
+    const id = parsePositiveInt(c.req.param('id'));
+    const ayahNo = parsePositiveInt(c.req.param('ayah'));
+    if (id === null || ayahNo === null) {
+      return c.json(response.error('Surah ID and Ayah number must be positive integers'), 400);
+    }
+    const targetSurah = quranList.find((s) => s.surah === id);
+    if (!targetSurah) {
+      return c.json(response.error('Surah not found'), 404);
+    }
+    const ayah = targetSurah.ayahs.find((a) => a.number === ayahNo);
+    if (!ayah) {
+      return c.json(response.error('Ayah not found in requested Surah'), 404);
+    }
+    return c.json(
+      response.success('Ayah fetched successfully', {
+        surah: targetSurah.surah,
+        name_ar: targetSurah.name_ar,
+        name_en: targetSurah.name_en,
+        ayah,
+      })
+    );
+  })
+);
+
 export default surah;
