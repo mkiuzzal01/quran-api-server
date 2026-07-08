@@ -12,8 +12,8 @@ search.get(
   '/',
   asyncHandler((c) => {
     const query = textNormalize(c.req.query('q') || '');
-    if (!query) {
-      return c.json(response.error('Search query is required'), 400);
+    if (!query || query.length < 2) {
+      return c.json(response.error('Search query must be at least 2 characters'), 400);
     }
     const results: AyahSearchMatch[] = [];
     quranList.forEach((surah: TQuran) => {
