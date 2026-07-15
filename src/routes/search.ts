@@ -15,8 +15,13 @@ search.get(
     if (!query || query.length < 2) {
       return c.json(response.error('Search query must be at least 2 characters'), 400);
     }
+    const rawLimit = Number(c.req.query('limit'));
+    const limit = Number.isInteger(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 50;
+    const rawSurah = Number(c.req.query('surah'));
+    const surahFilter = Number.isInteger(rawSurah) && rawSurah > 0 ? rawSurah : null;
     const results: AyahSearchMatch[] = [];
-    quranList.forEach((surah: TQuran) => {
+    const pool = surahFilter ? quranList.filter((s) => s.surah === surahFilter) : quranList;
+    pool.forEach((surah: TQuran) => {
       surah.ayahs.forEach((ayah: TAyah) => {
         const textEn = textNormalize(ayah.text_en);
         const textAr = textNormalize(ayah.text_ar);
@@ -32,7 +37,7 @@ search.get(
         }
       });
     });
-    return c.json(response.success(`Found ${results.length} results`, results.slice(0, 50)));
+    return c.json(response.success(`Found ${results.length} results`, results.slice(0, limit)));
   })
 );
 
