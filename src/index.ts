@@ -1,9 +1,11 @@
-import { serve } from '@hono/node-server'
-import app from './app'
+import { serve } from '@hono/node-server';
+import app from './app';
+
+const port = Number(process.env.PORT) || 3001;
 
 serve({
-    fetch: app.fetch,
-    port: 3001
-})
+  fetch: app.fetch,
+  port,
+});
 
-console.log('Server is running on port 3001')
+console.log(`Quran API server is running on port ${port}`);
