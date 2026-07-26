@@ -1,38 +1,43 @@
-import { Hono } from 'hono'
-import { cors } from 'hono/cors'
-import surah from './routes/surah'
-import search from './routes/search'
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import surah from './routes/surah';
+import search from './routes/search';
+import quranData from './data/quran.json';
+import { TQuran } from './types/TQuran';
+import { response } from './utils/response';
 
-const app = new Hono()
+const quranList = quranData as TQuran[];
+const app = new Hono();
 
-// Middleware
-app.use('*', cors())
+app.use('*', cors());
 
+app.route('/surah', surah);
+app.route('/search', search);
 
-
-//main routes
-
-app.route('/surah', surah)
-app.route('/search', search)
-
-
-// Health check
 app.get('/', (c) => {
   return c.json({
     status: 'Ok',
-    message: 'Quran API is running'
-  })
-})
+    message: 'Quran API is running',
+  });
+});
 
-// 404 handler
+app.get('/health', (c) => {
+  const totalAyahs = quranList.reduce((acc, s) => acc + s.ayahs.length, 0);
+  return c.json(
+    response.success('Quran API healthy', {
+      surahs: quranList.length,
+      ayahs: totalAyahs,
+    })
+  );
+});
+
 app.notFound((c) => {
-  return c.json({ message: 'Not Found' }, 404)
-})
+  return c.json({ message: 'Not Found' }, 404);
+});
 
-// Error handler
 app.onError((err, c) => {
-  console.error(err)
-  return c.json({ message: 'Internal Server Error' }, 500)
-})
+  console.error(err);
+  return c.json({ message: 'Internal Server Error' }, 500);
+});
 
-export default app
+export default app;
