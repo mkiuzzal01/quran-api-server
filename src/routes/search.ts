@@ -4,6 +4,7 @@ import { response } from '../utils/response';
 import { asyncHandler } from '../utils/handler';
 import { AyahSearchMatch, TAyah, TQuran } from '../types/TQuran';
 import { textNormalize } from '../utils/normalize';
+import { parsePagination } from '../utils/pagination';
 
 const quranList = quranData as TQuran[];
 const search = new Hono();
@@ -15,8 +16,7 @@ search.get(
     if (!query || query.length < 2) {
       return c.json(response.error('Search query must be at least 2 characters'), 400);
     }
-    const rawLimit = Number(c.req.query('limit'));
-    const limit = Number.isInteger(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 50;
+    const { limit, offset } = parsePagination(c.req.query('page'), c.req.query('limit'), 50, 100);
     const rawSurah = Number(c.req.query('surah'));
     const surahFilter = Number.isInteger(rawSurah) && rawSurah > 0 ? rawSurah : null;
     const results: AyahSearchMatch[] = [];
@@ -37,7 +37,7 @@ search.get(
         }
       });
     });
-    return c.json(response.success(`Found ${results.length} results`, results.slice(0, limit)));
+    return c.json(response.success(`Found ${results.length} results`, results.slice(offset, offset + limit)));
   })
 );
 
