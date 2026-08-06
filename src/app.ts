@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import surah from './routes/surah';
 import search from './routes/search';
+import randomRoute from './routes/random';
 import quranData from './data/quran.json';
 import { TQuran } from './types/TQuran';
 import { response } from './utils/response';
@@ -13,6 +14,7 @@ app.use('*', cors());
 
 app.route('/surah', surah);
 app.route('/search', search);
+app.route('/random', randomRoute);
 
 app.get('/', (c) => {
   return c.json({
