@@ -7,6 +7,15 @@ import { asyncHandler } from '../utils/handler';
 const quranList = quranData as TQuran[];
 const surah = new Hono();
 
+surah.get(
+  '/stats/summary',
+  asyncHandler((c) => {
+    const totalSurahs = quranList.length;
+    const totalAyahs = quranList.reduce((sum, s) => sum + s.ayahs.length, 0);
+    return c.json(response.success('Dataset summary fetched', { totalSurahs, totalAyahs }));
+  })
+);
+
 function parsePositiveInt(raw: string): number | null {
   const num = Number(raw);
   return Number.isInteger(num) && num > 0 ? num : null;
