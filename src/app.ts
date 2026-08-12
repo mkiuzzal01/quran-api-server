@@ -10,7 +10,7 @@ import { response } from './utils/response';
 const quranList = quranData as TQuran[];
 const app = new Hono();
 
-app.use('*', cors());
+app.use('*', cors({ origin: '*', allowMethods: ['GET', 'OPTIONS'] }));
 
 app.route('/surah', surah);
 app.route('/search', search);
