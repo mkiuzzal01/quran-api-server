@@ -12,6 +12,12 @@ const app = new Hono();
 
 app.use('*', cors({ origin: '*', allowMethods: ['GET', 'OPTIONS'] }));
 
+app.use('*', async (c, next) => {
+  const started = Date.now();
+  await next();
+  c.header('X-Response-Time', `${Date.now() - started}ms`);
+});
+
 app.route('/surah', surah);
 app.route('/search', search);
 app.route('/random', randomRoute);
