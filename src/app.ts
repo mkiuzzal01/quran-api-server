@@ -40,12 +40,12 @@ app.get('/health', (c) => {
 });
 
 app.notFound((c) => {
-  return c.json({ message: 'Not Found' }, 404);
+  return c.json(response.error('Route not found'), 404);
 });
 
 app.onError((err, c) => {
   console.error(err);
-  return c.json({ message: 'Internal Server Error' }, 500);
+  return c.json(response.error('Internal Server Error'), 500);
 });
 
 export default app;
