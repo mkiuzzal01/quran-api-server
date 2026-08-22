@@ -1,3 +1,6 @@
+/**
+ * Surah and Ayah retrieval routes.
+ */
 import { Hono } from 'hono';
 import quranData from '../data/quran.json';
 import { TQuran } from '../types/TQuran';
