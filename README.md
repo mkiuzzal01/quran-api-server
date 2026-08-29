@@ -15,3 +15,6 @@ RESTful JSON API for the Holy Qur'an built with **Node.js**, **TypeScript**, and
 - `GET /surah/stats/summary` — Dataset totals
 - `GET /search?q=&surah=&page=1&limit=50` — Paginated full-text search
 - `GET /random` — Random Ayah picker
+
+## Tech Stack
+- Node.js, TypeScript, Hono (`@hono/node-server`), Vercel (`@vercel/node`)
