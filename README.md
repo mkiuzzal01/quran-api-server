@@ -18,3 +18,11 @@ RESTful JSON API for the Holy Qur'an built with **Node.js**, **TypeScript**, and
 
 ## Tech Stack
 - Node.js, TypeScript, Hono (`@hono/node-server`), Vercel (`@vercel/node`)
+
+## Run Locally
+```bash
+npm install
+npm run typecheck
+npm run dev
+```
+Copy `.env.example` to `.env` if customizing `PORT` (defaults to `3001`).
